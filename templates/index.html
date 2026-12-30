@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flora AI — an intelligent flower classification application powered by deep learning.">
+    <title>Flora AI | Flower Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">✿</span>
+            Flora<span class="brand-light">AI.</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#classifier">Classifier</a>
+            <a href="#about">Our Models</a>
+        </nav>
+
+        <a href="#classifier" class="nav-button">
+            Try the AI <span>↗</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    THE ART OF ARTIFICIAL INTELLIGENCE
+                </div>
+
+                <h1>
+                    Every flower<br>
+                    tells a <em>story.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the beauty of nature through artificial intelligence.
+                    Upload a flower image and let our deep learning models
+                    identify its species in seconds.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#classifier" class="primary-button">
+                        Discover your flower <span>→</span>
+                    </a>
+
+                    <span class="hero-note">Powered by deep learning</span>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>05</strong>
+                        <span>Flower categories</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>AI models</span>
+                    </div>
+
+                    <div>
+                        <strong>AI</strong>
+                        <span>Image recognition</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+                        alt="Beautiful colorful flowers"
+                    >
+
+                    <div class="image-caption">
+                        <span class="caption-dot"></span>
+                        Nature, understood through intelligence.
+                    </div>
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">✿</span>
+                    <div>
+                        <strong>Nature meets AI</strong>
+                        <span>Intelligence in every petal</span>
+                    </div>
+                </div>
+
+                <span class="decorative-star">✳</span>
+            </div>
+
+        </section>
+
+        <!-- CLASSIFIER SECTION -->
+        <section class="classifier-section" id="classifier">
+
+            <div class="section-heading">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR PERSONAL FLOWER EXPERT
+                </div>
+
+                <h2>Let nature reveal its <em>name.</em></h2>
+
+                <p>
+                    Upload a photograph of a flower and compare predictions
+                    from two deep learning models.
+                </p>
+            </div>
+
+            <div class="classifier-card">
+
+                <!-- IMAGE UPLOAD -->
+                <div class="upload-column">
+
+                    <div class="card-topline">
+                        <span>01 / UPLOAD IMAGE</span>
+                        <span class="format-label">JPG · PNG · WEBP</span>
+                    </div>
+
+                    <div class="drop-zone" id="dropZone">
+
+                        <div class="upload-content">
+                            <div class="upload-icon">↑</div>
+
+                            <h3>Drop your flower here</h3>
+
+                            <p>Or choose an image from your device</p>
+
+                            <button
+                                type="button"
+                                class="browse-button"
+                                id="browseButton"
+                            >
+                                Browse images
+                            </button>
+
+                            <span class="upload-limit">
+                                Maximum file size: 10 MB
+                            </span>
+                        </div>
+
+                        <div class="preview-container hidden" id="previewContainer">
+                            <img id="previewImage" src="" alt="Selected flower preview">
+
+                            <button
+                                type="button"
+                                class="remove-button"
+                                id="removeButton"
+                            >
+                                Remove image ✕
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="predict-button"
+                        id="predictButton"
+                        disabled
+                    >
+                        Analyze flower <span>→</span>
+                    </button>
+
+                    <p class="privacy-note">
+                        Your image is processed by our AI models.
+                    </p>
+
+                    <p class="status-message" id="statusMessage"></p>
+
+                </div>
+
+                <!-- PREDICTION RESULTS -->
+                <div class="results-column">
+
+                    <div class="card-topline">
+                        <span>02 / AI ANALYSIS</span>
+
+                        <span class="live-label">
+                            <span class="caption-dot"></span>
+                            TWO MODELS
+                        </span>
+                    </div>
+
+                    <div class="empty-results" id="emptyResults">
+
+                        <div class="empty-flower">✿</div>
+
+                        <h3>Your results will bloom here.</h3>
+
+                        <p>
+                            Upload a flower image to see what our
+                            artificial intelligence discovers.
+                        </p>
+
+                    </div>
+
+                    <div class="results-container hidden" id="resultsContainer">
+
+                        <!-- CUSTOM CNN RESULT -->
+                        <div class="result-card">
+
+                            <div class="result-header">
+                                <span class="model-number">MODEL 01</span>
+                                <span class="model-tag">CUSTOM CNN</span>
+                            </div>
+
+                            <h3 id="cnnFlower">Daisy</h3>
+
+                            <p>Predicted flower category</p>
+
+                            <div class="confidence-row">
+                                <span>Prediction confidence</span>
+                                <strong id="cnnConfidence">0%</strong>
+                            </div>
+
+                            <div class="confidence-track">
+                                <div class="confidence-fill" id="cnnBar"></div>
+                            </div>
+
+                        </div>
+
+                        <!-- MOBILENET RESULT -->
+                        <div class="result-card">
+
+                            <div class="result-header">
+                                <span class="model-number">MODEL 02</span>
+                                <span class="model-tag">MOBILENETV2</span>
+                            </div>
+
+                            <h3 id="mobilenetFlower">Daisy</h3>
+
+                            <p>Predicted flower category</p>
+
+                            <div class="confidence-row">
+                                <span>Prediction confidence</span>
+                                <strong id="mobilenetConfidence">0%</strong>
+                            </div>
+
+                            <div class="confidence-track">
+                                <div class="confidence-fill" id="mobilenetBar"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="comparison-message" id="comparisonMessage">
+                            Your model comparison will appear here.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT MODELS -->
+        <section class="about-section" id="about">
+
+            <div class="about-heading">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    BEHIND THE INTELLIGENCE
+                </div>
+
+                <h2>Two models. One <em>discovery.</em></h2>
+            </div>
+
+            <div class="model-info-grid">
+
+                <article class="model-info">
+                    <span class="info-number">01</span>
+
+                    <h3>Custom CNN</h3>
+
+                    <p>
+                        A Convolutional Neural Network developed and trained
+                        specifically for flower image classification.
+                        It learns visual patterns such as shapes, textures,
+                        and colors directly from the training images.
+                    </p>
+                </article>
+
+                <article class="model-info">
+                    <span class="info-number">02</span>
+
+                    <h3>MobileNetV2</h3>
+
+                    <p>
+                        A lightweight convolutional neural network using
+                        transfer learning from ImageNet. Its pretrained
+                        feature extractor is adapted to recognize five
+                        flower categories.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="brand">
+            <span class="brand-icon">✿</span>
+            Flora<span class="brand-light">AI.</span>
+        </a>
+
+        <p>Where nature meets artificial intelligence.</p>
+
+        <span class="footer-credit">FLOWER CLASSIFICATION PROJECT · 2026</span>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
